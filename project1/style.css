@@ -1,0 +1,51 @@
+html,
+body {
+    height: 100%;
+}
+
+*{
+    margin: 0;
+}
+
+.main {
+    height: 100%;
+}
+
+.nav{
+    background-color: blue;
+    height: 50px;
+}
+.nav form button{
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 4px;
+}
+.parallel{
+    display: flex;
+    width: 100%;
+    height: calc(100% - 50px);
+    align-items: flex-start;
+}
+.parallel .left{
+    width: 300px;
+    background-color: yellow;
+    height: 100%;
+    padding-top: 20px;
+}
+
+.parallel .right{
+    flex: 1;
+    height: 100%;
+
+}
+.parallel .right img{
+    margin: 20px;
+}
+.parallel .right h2{
+    text-align: center;
+    margin-top: 30px;
+}
+.parallel .right p{
+    padding: 20px;
+}
