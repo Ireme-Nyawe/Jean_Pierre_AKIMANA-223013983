@@ -1,0 +1,62 @@
+*{
+    margin: 0;
+}
+.links{
+ 
+}
+#bottom-section{
+    background-color: rgb(119, 192, 214);
+    padding: 5px;
+}
+form{
+    padding: 10px 20px;
+
+}
+.input-label{
+    width: 160px;
+}
+.input-row{
+    display: flex;
+    margin: 10px;
+    align-items:center;
+    align-self: center;
+}
+.hobbies-checks{
+    display: block;
+}
+form h2{
+    text-align: center;
+}
+.td-center{
+   text-align: center; 
+}
+table{
+    margin-top: 50px;
+}
+.td-qualification{
+    width: 150px;
+}
+a{
+    margin-right: 30px;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 16px 20px;
+    color: #ffffff;
+    background: #0f766e;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.buttons{
+    display: flex;
+    justify-content:center;
+}
+.site-footer {
+    text-align: center;
+    padding: 18px 0;
+    color: #475569;
+    font-size: 0.95rem;
+}
