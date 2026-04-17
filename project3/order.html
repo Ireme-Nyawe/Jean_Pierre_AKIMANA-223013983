@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order | AKIMANA-XYZ Hotel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+        <header class="site-header">
+            <nav class="nav">
+                <a href="page.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="menu.html">Menu</a>
+                <a href="order.php">Order</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.php">Contact Us</a>
+                <a href="login.php">Login</a>
+            </nav>
+        </header>
+
+        <section class="hero hero-order">
+            <div class="hero-content">
+                <span class="page-meta">Order</span>
+                <h1>Place Your Order Quickly</h1>
+                <p>Select your favorite item, add your details, and we will prepare it fresh for pick-up or delivery.</p>
+            </div>
+        </section>
+
+        <section class="intro">
+            <p>Ready to order? Fill out the form below to send us your request. We will confirm your order and contact you shortly.</p>
+        </section>
+
+        <section class="content-section">
+            <form action="" id="orderform" class="customer-order">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="0123456789" required>
+
+                <label for="address">Address:</label>
+                <textarea id="address" name="address" required></textarea>
+
+                <label for="menu-item">Menu Item:</label>
+                <select id="menu-item" name="menu-item" required>
+                    <option value="">Select an item</option>
+                    <option value="Chicken">Chicken</option>
+                    <option value="Chips">Chips</option>
+                    <option value="Drinks">Drinks</option>
+                    <option value="Fish">Fish</option>
+                    <option value="Juice">Juice</option>
+                </select>
+
+                <input type="submit" value="Place Order">
+            </form>
+        </section>
+    </div>
+
+    <footer class="site-footer">AKIMANA — Copyright &copy; 2026</footer>
+    <script src="script.js"></script>
+</body>
+</html>
