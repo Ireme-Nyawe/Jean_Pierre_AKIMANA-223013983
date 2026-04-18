@@ -32,8 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $stmt = $conn->prepare("INSERT INTO contact_messages (full_name, email, phone, location, message) VALUES (?, ?, ?, ?, ?)");
-        $stmt->bind_param(
+        $stmt = mysqli_prepare($conn, "INSERT INTO contact_messages (full_name, email, phone, location, message) VALUES (?, ?, ?, ?, ?)");
+        mysqli_stmt_bind_param(
+            $stmt,
             'sssss',
             $values['name'],
             $values['email'],
@@ -42,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $values['message']
         );
 
-        if ($stmt->execute()) {
+        if (mysqli_stmt_execute($stmt)) {
             $message = 'Your message was sent successfully.';
             foreach ($values as $key => $value) {
                 $values[$key] = '';
@@ -51,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Unable to save your message. Please try again.';
         }
 
-        $stmt->close();
+        mysqli_stmt_close($stmt);
     }
 }
 

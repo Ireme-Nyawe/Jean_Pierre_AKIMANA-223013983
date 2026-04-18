@@ -6,7 +6,7 @@ if (empty($_SESSION['user']) || $_SESSION['user'] !== 'admin') {
 }
 require_once 'config.php';
 
-$result = $conn->query('SELECT * FROM hotel_orders ORDER BY created_at DESC');
+$result = mysqli_query($conn, 'SELECT * FROM hotel_orders ORDER BY created_at DESC');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -51,7 +51,7 @@ $result = $conn->query('SELECT * FROM hotel_orders ORDER BY created_at DESC');
                         <th>Date</th>
                         <th>Ordered At</th>
                     </tr>
-                    <?php while ($row = $result->fetch_assoc()): ?>
+                    <?php while ($row = mysqli_fetch_assoc($result)): ?>
                         <tr>
                             <td><?= htmlspecialchars($row['id'], ENT_QUOTES) ?></td>
                             <td><?= htmlspecialchars($row['full_name'], ENT_QUOTES) ?></td>

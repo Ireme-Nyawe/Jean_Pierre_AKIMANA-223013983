@@ -36,8 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $stmt = $conn->prepare("INSERT INTO hotel_orders (full_name, email, phone, menu_item, address, order_date) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param(
+        $stmt = mysqli_prepare($conn, "INSERT INTO hotel_orders (full_name, email, phone, menu_item, address, order_date) VALUES (?, ?, ?, ?, ?, ?)");
+        mysqli_stmt_bind_param(
+            $stmt,
             'ssssss',
             $values['name'],
             $values['email'],
@@ -47,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $values['order_date']
         );
 
-        if ($stmt->execute()) {
+        if (mysqli_stmt_execute($stmt)) {
             $message = 'Your order was submitted successfully.';
             foreach ($values as $key => $value) {
                 $values[$key] = '';
@@ -56,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Unable to save your order. Please try again.';
         }
 
-        $stmt->close();
+        mysqli_stmt_close($stmt);
     }
 }
 

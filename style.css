@@ -1,0 +1,131 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top left, #e6fffa 0%, #f0fdf4 45%, #d9f7e8 100%);
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+.page-shell {
+    width: min(1080px, 100%);
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+}
+
+.page-header {
+    padding: 32px 36px;
+    background: #0f766e;
+    color: #f8fafc;
+}
+
+.page-header h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 2.4vw, 2.8rem);
+    letter-spacing: -0.02em;
+}
+
+.page-header p {
+    max-width: 760px;
+    line-height: 1.8;
+    opacity: 0.92;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 32px 36px 40px;
+}
+
+.project-card:last-child {
+    grid-column: 2;
+}
+
+.project-card {
+    background: #f8fafc;
+    border: 1px solid #d1fae5;
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+
+.project-card h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #0f172a;
+}
+
+.project-card p {
+    margin: 0;
+    color: #334155;
+    line-height: 1.75;
+}
+
+.project-card a {
+    margin-top: auto;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f766e;
+    color: #f8fafc;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.project-card a:hover {
+    background: #115e59;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 18px;
+    }
+
+    .page-shell {
+        border-radius: 18px;
+    }
+
+    .page-header,
+    .project-grid {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-card:last-child {
+        grid-column: 1 / -1;
+        max-width: calc(50% - 10px);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card:last-child {
+        grid-column: 1;
+        max-width: 100%;
+        margin: 0;
+    }
+}

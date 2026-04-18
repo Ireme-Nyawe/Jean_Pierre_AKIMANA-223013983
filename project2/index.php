@@ -44,8 +44,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $stmt = $conn->prepare("INSERT INTO students (first_name, last_name, dob, email, phone, gender, address, city, pcode, state, country, courses) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param(
+        $stmt = mysqli_prepare($conn, "INSERT INTO students (first_name, last_name, dob, email, phone, gender, address, city, pcode, state, country, courses) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        mysqli_stmt_bind_param(
+            $stmt,
             'ssssssssssss',
             $values['fname'],
             $values['lname'],
@@ -61,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $values['courses']
         );
 
-        if ($stmt->execute()) {
+        if (mysqli_stmt_execute($stmt)) {
             $message = 'Student registration saved successfully.';
             foreach ($values as $key => $value) {
                 $values[$key] = '';
@@ -70,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Unable to save student data. Please try again.';
         }
 
-        $stmt->close();
+        mysqli_stmt_close($stmt);
     }
 }
 
