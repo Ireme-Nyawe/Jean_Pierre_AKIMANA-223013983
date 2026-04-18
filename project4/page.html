@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="back-link" href="../index.html">← Back to Index</a>
+    <main class="converter-card">
+        <h1>Currency Converter APP</h1>
+        <form id="converter-form">
+            <div class="field">
+                <label for="amount">Enter Amount IN FRW</label>
+                <input id="amount" type="number" min="0" required>
+            </div>
+            <div class="field">
+                <label for="currency">Select Currency</label>
+                <select id="currency">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EURO</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="rate"><center>Rate</center></label>
+                <input id="rate" type="number" min="0" required>
+            </div>
+            <button type="submit">CONVERT</button>
+        </form>
+
+        <div class="result-panel">
+            <div class="result-label">Result</div>
+            <div id="result-box" class="result-box">Result Here ....</div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
